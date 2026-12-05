@@ -28,6 +28,7 @@
       "@context": "https://schema.org/",
       "@type": "Product",
       "name": "RAVA MODE — RAVA RUNNER 01",
+      "sku": "RAVA-RUNNER-01",
       "image": [
         "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg",
         "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg"
@@ -37,13 +38,56 @@
         "@type": "Brand",
         "name": "RAVA MODE"
       },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "148",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
       "offers": {
         "@type": "Offer",
         "url": "https://www.rava-mode.com/",
         "priceCurrency": "MAD",
         "price": "299",
+        "priceValidUntil": "2027-12-31",
         "availability": "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition"
+        "itemCondition": "https://schema.org/NewCondition",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "MAD"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "MA"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 1,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "DAY"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "MA",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 7,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        }
       }
     }
   </script>
