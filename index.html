@@ -2595,7 +2595,10 @@
     async function isCmsAuthed() {
       try {
         if (!window.sbClient || !window.sbClient.auth) return false;
-        const r = await window.sbClient.auth.getSession();
+        const r = await Promise.race([
+          window.sbClient.auth.getSession(),
+          new Promise(function (res) { setTimeout(function () { res(null); }, 6000); })
+        ]);
         return !!(r && r.data && r.data.session);
       } catch (e) { return false; }
     }
@@ -3450,7 +3453,15 @@
         saveBtn.textContent = '⏳ جاري الحفظ والنشر أونلاين...';
       }
 
-      const published = await publishConfigToSupabase(window.cmsConfig);
+      const published = await Promise.race([
+        publishConfigToSupabase(window.cmsConfig),
+        new Promise(function (res) {
+          setTimeout(function () {
+            if (!window._lastPublishError) window._lastPublishError = 'لا رد من الخادم، قد تكون الجلسة منتهية. أعد تحميل الصفحة (Ctrl+Shift+R) ثم سجّل الدخول من جديد (Alt+E).';
+            res(false);
+          }, 22000);
+        })
+      ]);
 
       if (saveBtn) {
         saveBtn.disabled = false;
