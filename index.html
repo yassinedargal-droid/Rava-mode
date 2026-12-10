@@ -1961,26 +1961,43 @@
     }
 
     async function publishConfigToSupabase(cfg) {
-      if (!window.sbClient) return false;
+      window._lastPublishError = '';
+      if (!window.sbClient) { window._lastPublishError = 'Supabase غير متصل'; return false; }
       try {
         setSupabaseBadgeState(true, 'جاري النشر على Supabase...');
-        const { error } = await window.sbClient
-          .from('site_config')
-          .upsert({
-            id: 'rava_runner_01',
-            config: (function (c) { const o = Object.assign({}, c); delete o.cmsPin; return o; })(cfg),
-            updated_at: new Date().toISOString()
-          });
+        if (!(await isCmsAuthed())) {
+          window._lastPublishError = 'انتهت الجلسة، أغلق لوحة التحكم وأعد تسجيل الدخول (Alt+E).';
+          setSupabaseBadgeState(false, '❌ لم يتم النشر: الجلسة منتهية');
+          return false;
+        }
+        const payload = {
+          id: 'rava_runner_01',
+          config: (function (c) { const o = Object.assign({}, c); delete o.cmsPin; return o; })(cfg),
+          updated_at: new Date().toISOString()
+        };
+        const timeout = new Promise(function (res) { setTimeout(function () { res({ data: null, error: { message: 'انتهت المهلة (15 ثانية) دون رد من Supabase' } }); }, 15000); });
+        const { data, error } = await Promise.race([
+          window.sbClient.from('site_config').upsert(payload).select('id'),
+          timeout
+        ]);
 
         if (error) {
-          setSupabaseBadgeState(false, 'تم الحفظ محلياً');
+          const msg = (error.message || String(error)) + (error.code ? ' [' + error.code + ']' : '');
+          window._lastPublishError = msg;
+          setSupabaseBadgeState(false, '❌ لم يتم النشر: ' + msg.slice(0, 60));
+          return false;
+        }
+        if (!data || !data.length) {
+          window._lastPublishError = 'لم يتم تحديث أي سطر في قاعدة البيانات (صلاحيات؟)';
+          setSupabaseBadgeState(false, '❌ لم يتم النشر');
           return false;
         }
         setSupabaseBadgeState(true, 'متصل بـ Supabase • تم النشر بنجاح ✓');
         setTimeout(() => setSupabaseBadgeState(true), 2500);
         return true;
       } catch (err) {
-        setSupabaseBadgeState(false);
+        window._lastPublishError = (err && err.message) ? err.message : String(err);
+        setSupabaseBadgeState(false, '❌ لم يتم النشر: ' + window._lastPublishError.slice(0, 60));
         return false;
       }
     }
@@ -3433,11 +3450,16 @@
         saveBtn.textContent = '⏳ جاري الحفظ والنشر أونلاين...';
       }
 
-      await publishConfigToSupabase(window.cmsConfig);
+      const published = await publishConfigToSupabase(window.cmsConfig);
 
       if (saveBtn) {
         saveBtn.disabled = false;
         saveBtn.textContent = prevBtnText;
+      }
+
+      if (!published) {
+        alert('❌ لم يتم النشر أونلاين، التغييرات محفوظة في هذا المتصفح فقط.\n\nالسبب: ' + (window._lastPublishError || 'غير معروف'));
+        return;
       }
 
       if (!silent) closeSmartCms();
