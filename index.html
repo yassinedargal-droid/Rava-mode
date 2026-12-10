@@ -683,8 +683,10 @@
   }
 </style>
   <style id="size-soldout-css">
-    .size-soldout { opacity: .5; text-decoration: line-through; cursor: not-allowed !important; background: #f1f0ee !important; color: #8a8a8a !important; border: 1px dashed #c9c6c0 !important; }
-    .size-soldout:hover { border-color: #c9c6c0 !important; }
+    .size-soldout { position: relative; overflow: visible; cursor: not-allowed !important; background-color: #faf7f5 !important; color: #b3aea8 !important; border: 1px solid #e3ddd6 !important;
+      background-image: linear-gradient(to top right, transparent calc(50% - 1px), #d6453d calc(50% - 1px), #d6453d calc(50% + 1px), transparent calc(50% + 1px)) !important; }
+    .size-soldout:hover { border-color: #e3ddd6 !important; }
+    .size-soldout::after { content: 'نفد'; position: absolute; top: -7px; left: -5px; padding: 1px 7px; border-radius: 999px; background: #d6453d; color: #fff; font-size: 10px; font-weight: 800; line-height: 1.5; opacity: 1; }
     .size-soldout-note { display: none; margin-top: 6px; font-size: 12px; font-weight: 700; color: #b45309; text-align: right; }
   </style>
   <link rel="preload" as="image" href="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" fetchpriority="high" id="hero-poster-preload">
