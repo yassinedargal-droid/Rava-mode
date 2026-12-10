@@ -1856,7 +1856,7 @@
       </div>
 
       <div class="p-4 bg-white border-t border-obsidian/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <button type="button" id="cmsSaveBtn" onclick="saveCmsChanges()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm cursor-pointer" disabled="">⏳ جاري الحفظ والنشر أونلاين...</button>
+        <button type="button" id="cmsSaveBtn" onclick="saveCmsChanges()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm cursor-pointer">💾 حفظ ونشر</button>
         <button type="button" onclick="exportUpdatedHtmlFile()" class="py-3 px-4 rounded-xl bg-obsidian hover:bg-anthracite text-white font-extrabold text-xs cursor-pointer">
           ⬇️ تحميل index.html
         </button>
@@ -3391,6 +3391,7 @@
     }
 
     async function saveCmsChanges(silent) {
+      if (window._cmsSaving) return;
       const val = (id) => (document.getElementById(id) ? document.getElementById(id).value.trim() : '');
       const waCheck = document.getElementById('cmsInputWhatsappFloatEnabled');
 
@@ -3453,6 +3454,7 @@
         saveBtn.textContent = '⏳ جاري الحفظ والنشر أونلاين...';
       }
 
+      window._cmsSaving = true;
       const published = await Promise.race([
         publishConfigToSupabase(window.cmsConfig),
         new Promise(function (res) {
@@ -3463,6 +3465,7 @@
         })
       ]);
 
+      window._cmsSaving = false;
       if (saveBtn) {
         saveBtn.disabled = false;
         saveBtn.textContent = prevBtnText;
