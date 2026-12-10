@@ -689,7 +689,16 @@
     .size-soldout::after { content: 'نفد'; position: absolute; top: -7px; left: -5px; padding: 1px 7px; border-radius: 999px; background: #d6453d; color: #fff; font-size: 10px; font-weight: 800; line-height: 1.5; opacity: 1; }
     .size-soldout-note { display: none; margin-top: 6px; font-size: 12px; font-weight: 700; color: #b45309; text-align: right; }
   </style>
-  <link rel="preload" as="image" href="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" fetchpriority="high" id="hero-poster-preload">
+<style id="hero-splash-css">
+    .hero-splash { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: radial-gradient(120% 80% at 50% 25%, #2a2520 0%, #121214 60%, #0b0b0c 100%); color: #fff; text-align: center; }
+    .hero-splash b { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: .32em; padding-left: .32em; }
+    .hero-splash small { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: rgba(255,255,255,.55); }
+    .hero-splash i { display: block; width: 64px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.15); overflow: hidden; position: relative; }
+    .hero-splash i::after { content: ''; position: absolute; inset: 0; width: 40%; border-radius: 3px; background: #DFD4C0; animation: heroSplashSlide 1.1s ease-in-out infinite; }
+    @keyframes heroSplashSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+    @media (prefers-reduced-motion: reduce) { .hero-splash i::after { animation: none; width: 100%; } }
+  </style>
 </head>
 <body class="theme-blanc antialiased selection:bg-crimson selection:text-white pb-24 md:pb-0">
 
@@ -871,9 +880,11 @@
                 <span id="heroVideoBadge" class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md text-white text-[10px] font-extrabold border border-white/15">🎥 تجربة ملبوسة • أسود / رمادي</span>
               </div>
 
+              <div id="heroSplash" class="hero-splash" aria-hidden="true"><b>RAVA</b><small>MODE • 2026</small><i></i></div>
+
               <video id="heroVideoBufferA" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out z-10 opacity-0 scale-[1.03]" autoplay="" muted="" playsinline="" preload="auto" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285618609_sneaker_step_9x16_with_voiceover_1__1_.mp4"></video>
 
-              <video id="heroVideoBufferB" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out z-10 opacity-100 scale-100 z-20" muted="" playsinline="" preload="metadata" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285387849_sneaker_black_exact_9x16_with_voiceover_v2_3__1_.mp4"></video>
+              <video id="heroVideoBufferB" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out z-10 opacity-100 scale-100 z-20" muted="" playsinline="" preload="metadata" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285387849_sneaker_black_exact_9x16_with_voiceover_v2_3__1_.mp4"></video>
 
               <div id="heroKenBurnsStage" class="opacity-0 transition-opacity duration-500 ease-out absolute inset-0 w-full h-full overflow-hidden bg-obsidian z-20 hidden">
                 <img id="heroKenBurnsImg" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg" alt="معاينة سنيكرز RAVA MODE" class="w-full h-full object-cover animate-ken-burns">
