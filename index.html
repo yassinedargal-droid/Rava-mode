@@ -2739,7 +2739,7 @@
         <div class="flex justify-between gap-3"><span class="text-obsidian/60 shrink-0">المدينة والعنوان :</span><strong class="text-obsidian text-left">${escapeHtml(fullLocation)}</strong></div>
         <div class="pt-2 border-t border-obsidian/10">
           <div class="text-obsidian/60 mb-1">تفاصيل الطلب :</div>
-          <div class="font-bold text-obsidian whitespace-pre-line">${itemsSummary}</div>
+          <div class="font-bold text-obsidian whitespace-pre-line">${itemsSummary.replace(/مقاس\s*(\d+)/g, '<span style="white-space:nowrap;display:inline-block;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:0 6px">مقاس $1</span>')}</div>
         </div>
         <div class="pt-2 border-t border-obsidian/10 flex justify-between items-center">
           <span class="font-extrabold text-obsidian">المجموع عند الاستلام :</span>
