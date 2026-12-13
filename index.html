@@ -262,7 +262,7 @@
       "video3Title": "خفة وثبات طوال اليوم",
       "giveawayEnabled": true,
       "giveawayText": "🎁 دخلتي ف قرعة راس العام: جائزة مفاجأة نهار 31 دجنبر!\n📦 غير تستلم الكولي ديالك، وسميتك تدخل ف القرعة.",
-      "clientOrderMsg": "Salam Rava Mode,\nBghit nconfirmi la commande dyali *#{ref}* :\n{commande}\n• Smiya : {nom}\n• Tilifoun : {telephone}\n• Lmdina : {ville}\n• Total f l'livraison : *{total}*",
+      "clientOrderMsg": "السلام عليكم RAVA MODE،\nبغيت نأكد الطلب ديالي رقم *#{ref}* :\n{commande}\n• الاسم : {nom}\n• الهاتف : {telephone}\n• المدينة : {ville}\n• المجموع عند الاستلام : *{total}*",
       "clientConfirmMsg": "Salam {prenom} 👋 m3ak Rava Mode !\nCommande dyalek (RAVA RUNNER 01 {couleur}, pointure {pointure}) tconfirmat.\nB monasabat ras l3am, dkhelti m3ana f l'giveaway dyalna : kayna ja2iza surprise ghadi yrbe7ha wa7ed mn clients dyalna !\nL9or3a ghadi tkoun nhar 31 décembre 🎁\nGhir tstalem l'colis dyalek, smiytek ghadi tdkhol f l9or3a."
 };
 
@@ -2752,7 +2752,7 @@
       const commandeLatin = orderState.offer === 'solo'
         ? `• 1x RAVA RUNNER 01 (${latinColor[orderState.pair1.color] || orderState.pair1.color}) — pointure ${orderState.pair1.size}`
         : `• Paire 1 : ${latinColor[orderState.pair1.color] || orderState.pair1.color} (pointure ${orderState.pair1.size})\n• Paire 2 : ${latinColor[orderState.pair2.color] || orderState.pair2.color} (pointure ${orderState.pair2.size})`;
-      const orderVars = { ref: orderRef, commande: commandeLatin, nom: name, telephone: phone, ville: fullLocation, total: total + ' DH' };
+      const orderVars = { ref: orderRef, commande: itemsSummary, nom: name, telephone: phone, ville: fullLocation, total: total + ' درهم' };
       const orderTpl = window.cmsConfig.clientOrderMsg || window.DEFAULT_CMS_CONFIG.clientOrderMsg;
       const waText = encodeURIComponent(orderTpl.replace(/\{(ref|commande|nom|telephone|ville|total)\}/g, function (_, k) { return orderVars[k]; }));
       document.getElementById('whatsappConfirmLink').href = `https://wa.me/${cleanWaNumber}?text=${waText}`;
