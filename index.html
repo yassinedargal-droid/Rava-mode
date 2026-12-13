@@ -707,8 +707,9 @@
     .size-soldout::after { content: 'نفد'; position: absolute; top: -7px; left: -5px; padding: 1px 7px; border-radius: 999px; background: #d6453d; color: #fff; font-size: 10px; font-weight: 800; line-height: 1.5; opacity: 1; }
     .size-soldout-note { display: none; margin-top: 6px; font-size: 12px; font-weight: 700; color: #b45309; text-align: right; }
   </style>
+<link rel="preload" as="image" href="/media/rava-video-1-poster.webp" fetchpriority="high">
 <style id="hero-splash-css">
-    .hero-splash { position: absolute; inset: 0; z-index: 5; background: radial-gradient(120% 75% at 50% 15%, #2b2520 0%, #141416 60%, #0c0c0d 100%); }
+    .hero-splash { position: absolute; inset: 0; z-index: 5; background: url('/media/rava-video-1-poster.webp') center/cover no-repeat, radial-gradient(120% 75% at 50% 15%, #2b2520 0%, #141416 60%, #0c0c0d 100%); }
     .hero-frame-in { animation: heroFrameIn .45s cubic-bezier(.22,.9,.3,1) both; }
     @keyframes heroFrameIn { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
     #heroVideoBufferA, #heroVideoBufferB { will-change: opacity, transform, filter; filter: none; }
@@ -3585,7 +3586,7 @@
       URL.revokeObjectURL(url);
     }
 
-    window.addEventListener('load', async () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       startSmoothProgressLoop();
       setupMobileStickyObserver();
       setupLazyGridVideosObserver();
