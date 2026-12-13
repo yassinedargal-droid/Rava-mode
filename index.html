@@ -152,7 +152,7 @@
         index: 0,
         colorKey: 'blanc',
         badge: '🎥 زوم ماكرو • أبيض / أحمر',
-        file: 'https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285374445_sneaker_white_navy_flat_9x16_with_voiceover_2__1_.mp4',
+        file: '/media/rava-video-1.mp4',
         fallbackImg: 'https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg',
         fallbackKey: 'blanc_studio'
       },
@@ -160,7 +160,7 @@
         index: 1,
         colorKey: 'blanc',
         badge: '🎥 تجربة ملبوسة • أبيض / أحمر',
-        file: 'https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285381952_jolk___1_.mp4',
+        file: '/media/rava-video-2.mp4',
         fallbackImg: 'https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg',
         fallbackKey: 'blanc_street'
       },
@@ -168,7 +168,7 @@
         index: 2,
         colorKey: 'noir',
         badge: '🎥 زوم ماكرو • أسود / رمادي',
-        file: 'https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285387849_sneaker_black_exact_9x16_with_voiceover_v2_3__1_.mp4',
+        file: '/media/rava-video-3.mp4',
         fallbackImg: 'https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg',
         fallbackKey: 'noir_studio'
       },
@@ -176,7 +176,7 @@
         index: 3,
         colorKey: 'noir',
         badge: '🎥 تجربة ملبوسة • أسود / رمادي',
-        file: 'https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285618609_sneaker_step_9x16_with_voiceover_1__1_.mp4',
+        file: '/media/rava-video-4.mp4',
         fallbackImg: 'https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg',
         fallbackKey: 'noir_walk'
       }
@@ -252,24 +252,36 @@
       "logoSrc": "image_003970.jpg",
       "colorBlancImg": "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg",
       "colorNoirImg": "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg",
-      "video0Src": "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285374445_sneaker_white_navy_flat_9x16_with_voiceover_2__1_.mp4",
+      "video0Src": "/media/rava-video-1.mp4",
       "video0Title": "تفاصيل الشبكة والسويد",
-      "video1Src": "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285381952_jolk___1_.mp4",
+      "video1Src": "/media/rava-video-2.mp4",
       "video1Title": "أناقة ملفتة فكل خطوة",
-      "video2Src": "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285387849_sneaker_black_exact_9x16_with_voiceover_v2_3__1_.mp4",
+      "video2Src": "/media/rava-video-3.mp4",
       "video2Title": "جودة الخامات والتشطيب",
-      "video3Src": "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285618609_sneaker_step_9x16_with_voiceover_1__1_.mp4",
+      "video3Src": "/media/rava-video-4.mp4",
       "video3Title": "خفة وثبات طوال اليوم",
       "giveawayEnabled": true,
       "giveawayText": "🎁 دخلتي ف قرعة راس العام: جائزة مفاجأة نهار 31 دجنبر!\n📦 غير تستلم الكولي ديالك، وسميتك تدخل ف القرعة.",
       "clientOrderMsg": "السلام عليكم RAVA MODE،\nبغيت نأكد الطلب ديالي رقم *#{ref}* :\n{commande}\n• الاسم : {nom}\n• الهاتف : {telephone}\n• المدينة : {ville}\n• المجموع عند الاستلام : *{total}*",
 };
 
+    window.RAVA_MEDIA_UPGRADE = {"1795285374445_sneaker_white_navy_flat_9x16_with_voiceover_2__1_.mp4": "/media/rava-video-1.mp4", "1795285381952_jolk___1_.mp4": "/media/rava-video-2.mp4", "1795285387849_sneaker_black_exact_9x16_with_voiceover_v2_3__1_.mp4": "/media/rava-video-3.mp4", "1795285618609_sneaker_step_9x16_with_voiceover_1__1_.mp4": "/media/rava-video-4.mp4"};
+    window.upgradeMediaUrls = function (cfg) {
+      if (!cfg) return cfg;
+      ['video0Src', 'video1Src', 'video2Src', 'video3Src'].forEach(function (k) {
+        const v = cfg[k];
+        if (typeof v !== 'string') return;
+        Object.keys(window.RAVA_MEDIA_UPGRADE).forEach(function (old) {
+          if (v.indexOf(old) !== -1) cfg[k] = window.RAVA_MEDIA_UPGRADE[old];
+        });
+      });
+      return cfg;
+    };
     window.cmsConfig = Object.assign({}, window.DEFAULT_CMS_CONFIG);
     try {
       const savedCfg = localStorage.getItem('rava_smart_cms_v1');
       if (savedCfg) {
-        window.cmsConfig = Object.assign({}, window.DEFAULT_CMS_CONFIG, JSON.parse(savedCfg));
+        window.cmsConfig = window.upgradeMediaUrls(Object.assign({}, window.DEFAULT_CMS_CONFIG, JSON.parse(savedCfg)));
       }
     } catch (e) {}
 
@@ -480,7 +492,8 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Montserrat:wght@600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;text=ABCDEFGHIJKLMNOPQRSTUVWXYZ%20&amp;display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <style>
@@ -884,9 +897,9 @@
 
               <div id="heroSplash" class="hero-splash" aria-hidden="true"></div>
 
-              <video id="heroVideoBufferA" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out z-10 opacity-0 scale-[1.03]" muted="" playsinline="" preload="none" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285618609_sneaker_step_9x16_with_voiceover_1__1_.mp4"></video>
+              <video id="heroVideoBufferA" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out z-10 opacity-0 scale-[1.03]" muted="" playsinline="" preload="none" src="/media/rava-video-4.mp4"></video>
 
-              <video id="heroVideoBufferB" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out z-10 opacity-0 scale-[1.03] z-10" muted="" playsinline="" preload="none" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285387849_sneaker_black_exact_9x16_with_voiceover_v2_3__1_.mp4"></video>
+              <video id="heroVideoBufferB" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out z-10 opacity-0 scale-[1.03] z-10" muted="" playsinline="" preload="none" src="/media/rava-video-3.mp4"></video>
 
               <div id="heroKenBurnsStage" class="opacity-0 transition-opacity duration-500 ease-out absolute inset-0 w-full h-full overflow-hidden bg-obsidian z-20 hidden">
                 <img id="heroKenBurnsImg" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg" alt="معاينة سنيكرز RAVA MODE" class="w-full h-full object-cover animate-ken-burns">
@@ -1188,7 +1201,7 @@
         <div id="video-card-0" data-color="blanc" class="rounded-2xl sm:rounded-3xl bg-white hairline-border p-2.5 sm:p-3.5 shadow-sm flex flex-col justify-between text-right transition-all">
           <div>
             <div class="relative aspect-[4/5] sm:aspect-[9/14] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-obsidian">
-              <video id="gridVideo-0" data-src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285374445_sneaker_white_navy_flat_9x16_with_voiceover_2__1_.mp4" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg" class="w-full h-full object-cover lazy-grid-video" muted="" loop="" playsinline="" preload="none" onerror="activateGridKenBurnsFallback(0)" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285374445_sneaker_white_navy_flat_9x16_with_voiceover_2__1_.mp4"></video>
+              <video id="gridVideo-0" data-src="/media/rava-video-1.mp4" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg" class="w-full h-full object-cover lazy-grid-video" muted="" loop="" playsinline="" preload="none" onerror="activateGridKenBurnsFallback(0)" src="/media/rava-video-1.mp4"></video>
               <div id="gridFallback-0" class="hidden absolute inset-0 w-full h-full overflow-hidden">
                 <img id="gridFallbackImg-0" loading="lazy" decoding="async" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg" alt="أبيض / أحمر — زوم التفاصيل" class="w-full h-full object-cover animate-ken-burns" onerror="applyMediaFallback(this, 'blanc_studio')">
               </div>
@@ -1204,7 +1217,7 @@
         <div id="video-card-1" data-color="blanc" class="rounded-2xl sm:rounded-3xl bg-white hairline-border p-2.5 sm:p-3.5 shadow-sm flex flex-col justify-between text-right transition-all">
           <div>
             <div class="relative aspect-[4/5] sm:aspect-[9/14] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-obsidian">
-              <video id="gridVideo-1" data-src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285381952_jolk___1_.mp4" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg" class="w-full h-full object-cover lazy-grid-video" muted="" loop="" playsinline="" preload="none" onerror="activateGridKenBurnsFallback(1)" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285381952_jolk___1_.mp4"></video>
+              <video id="gridVideo-1" data-src="/media/rava-video-2.mp4" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg" class="w-full h-full object-cover lazy-grid-video" muted="" loop="" playsinline="" preload="none" onerror="activateGridKenBurnsFallback(1)" src="/media/rava-video-2.mp4"></video>
               <div id="gridFallback-1" class="hidden absolute inset-0 w-full h-full overflow-hidden">
                 <img id="gridFallbackImg-1" loading="lazy" decoding="async" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284591460_rava_clean_1795284591460.jpg" alt="أبيض / أحمر — إطلالة الشارع" class="w-full h-full object-cover animate-ken-burns-pan" onerror="applyMediaFallback(this, 'blanc_street')">
               </div>
@@ -1220,7 +1233,7 @@
         <div id="video-card-2" data-color="noir" class="hidden rounded-2xl sm:rounded-3xl bg-white hairline-border p-2.5 sm:p-3.5 shadow-sm flex flex-col justify-between text-right transition-all">
           <div>
             <div class="relative aspect-[4/5] sm:aspect-[9/14] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-obsidian">
-              <video id="gridVideo-2" data-src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285387849_sneaker_black_exact_9x16_with_voiceover_v2_3__1_.mp4" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" class="w-full h-full object-cover lazy-grid-video" muted="" loop="" playsinline="" preload="none" onerror="activateGridKenBurnsFallback(2)"></video>
+              <video id="gridVideo-2" data-src="/media/rava-video-3.mp4" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" class="w-full h-full object-cover lazy-grid-video" muted="" loop="" playsinline="" preload="none" onerror="activateGridKenBurnsFallback(2)"></video>
               <div id="gridFallback-2" class="hidden absolute inset-0 w-full h-full overflow-hidden">
                 <img id="gridFallbackImg-2" loading="lazy" decoding="async" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" alt="أسود / رمادي — زوم التفاصيل" class="w-full h-full object-cover animate-ken-burns-pan" onerror="applyMediaFallback(this, 'noir_studio')">
               </div>
@@ -1236,7 +1249,7 @@
         <div id="video-card-3" data-color="noir" class="hidden rounded-2xl sm:rounded-3xl bg-white hairline-border p-2.5 sm:p-3.5 shadow-sm flex flex-col justify-between text-right transition-all">
           <div>
             <div class="relative aspect-[4/5] sm:aspect-[9/14] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-obsidian">
-              <video id="gridVideo-3" data-src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285618609_sneaker_step_9x16_with_voiceover_1__1_.mp4" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" class="w-full h-full object-cover lazy-grid-video" muted="" loop="" playsinline="" preload="none" onerror="activateGridKenBurnsFallback(3)"></video>
+              <video id="gridVideo-3" data-src="/media/rava-video-4.mp4" poster="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" class="w-full h-full object-cover lazy-grid-video" muted="" loop="" playsinline="" preload="none" onerror="activateGridKenBurnsFallback(3)"></video>
               <div id="gridFallback-3" class="hidden absolute inset-0 w-full h-full overflow-hidden">
                 <img id="gridFallbackImg-3" loading="lazy" decoding="async" src="https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795284601030_rava_clean_1795284601030.jpg" alt="أسود / رمادي — تجربة ملبوسة" class="w-full h-full object-cover animate-ken-burns" onerror="applyMediaFallback(this, 'noir_walk')">
               </div>
@@ -1984,7 +1997,7 @@
 
         setSupabaseBadgeState(true);
         if (data && data.config) {
-          window.cmsConfig = Object.assign({}, window.DEFAULT_CMS_CONFIG, data.config);
+          window.cmsConfig = window.upgradeMediaUrls(Object.assign({}, window.DEFAULT_CMS_CONFIG, data.config));
           delete window.cmsConfig.cmsPin;
           try {
             localStorage.setItem('rava_smart_cms_v1', JSON.stringify(window.cmsConfig));
