@@ -263,7 +263,6 @@
       "giveawayEnabled": true,
       "giveawayText": "🎁 دخلتي ف قرعة راس العام: جائزة مفاجأة نهار 31 دجنبر!\n📦 غير تستلم الكولي ديالك، وسميتك تدخل ف القرعة.",
       "clientOrderMsg": "السلام عليكم RAVA MODE،\nبغيت نأكد الطلب ديالي رقم *#{ref}* :\n{commande}\n• الاسم : {nom}\n• الهاتف : {telephone}\n• المدينة : {ville}\n• المجموع عند الاستلام : *{total}*",
-      "clientConfirmMsg": "Salam {prenom} 👋 m3ak Rava Mode !\nCommande dyalek (RAVA RUNNER 01 {couleur}, pointure {pointure}) tconfirmat.\nB monasabat ras l3am, dkhelti m3ana f l'giveaway dyalna : kayna ja2iza surprise ghadi yrbe7ha wa7ed mn clients dyalna !\nL9or3a ghadi tkoun nhar 31 décembre 🎁\nGhir tstalem l'colis dyalek, smiytek ghadi tdkhol f l9or3a."
 };
 
     window.cmsConfig = Object.assign({}, window.DEFAULT_CMS_CONFIG);
@@ -1711,14 +1710,6 @@
               </div>
               <textarea id="cmsInputGiveawayText" rows="4" class="w-full px-3 py-2 rounded-xl bg-white text-xs font-semibold leading-relaxed" style="border:1px solid #E8B931"></textarea>
             </div>
-            <div class="p-3 rounded-2xl border border-emerald-300 bg-emerald-50/40 space-y-1.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="cmsInputClientConfirmMsg" class="block text-xs font-extrabold text-emerald-900">💬 رسالة تأكيد الطلب للزبون (واتساب)</label>
-                <button type="button" onclick="resetClientConfirmMsg()" class="text-[11px] font-bold text-emerald-800 underline cursor-pointer">↺ الرسالة الافتراضية</button>
-              </div>
-              <textarea id="cmsInputClientConfirmMsg" rows="7" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-emerald-400 bg-white text-xs font-semibold leading-relaxed"></textarea>
-              <p class="text-[11px] text-obsidian/70 leading-relaxed" dir="ltr">Variables remplies automatiquement : <b>{prenom}</b> <b>{nom}</b> <b>{couleur}</b> <b>{pointure}</b> <b>{ref}</b> <b>{total}</b> — utilisée par le bouton « واتساب الزبون » de chaque commande.</p>
-            </div>
             <div class="p-3 rounded-2xl border border-sky-300 bg-sky-50/40 space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label for="cmsInputClientOrderMsg" class="block text-xs font-extrabold text-sky-900">📩 رسالة الزبون بعد الطلب (يرسلها لك عبر واتساب)</label>
@@ -2875,7 +2866,7 @@
 
       container.innerHTML = list.map((o, idx) => {
         const cleanClientPhone = o.phone.replace(/^0/, '212').replace(/\D/g, '');
-        const clientWaMsg = encodeURIComponent(buildClientConfirmMsg(o));
+        const clientWaMsg = encodeURIComponent(`السلام عليكم ${o.name}، معك فريق ${window.cmsConfig.brandName} لتأكيد طلبيتك #${o.ref} (${o.total} درهم).`);
         const statusColor = o.status === 'مؤكد' ? 'bg-emerald-100 text-emerald-800' : (o.status === 'تم التوصيل' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800');
 
         return `
@@ -2910,32 +2901,6 @@
       }).join('');
     }
 
-    function buildClientConfirmMsg(o) {
-      const tpl = (window.cmsConfig && window.cmsConfig.clientConfirmMsg) || window.DEFAULT_CMS_CONFIG.clientConfirmMsg || '';
-      const items = String(o.items || '');
-      const fullName = String(o.name || '').trim();
-      const colorNames = [];
-      const colorMap = [['أبيض', 'Blanc/Rouge'], ['أسود', 'Noir/Gris']];
-      const re = /(أبيض|أسود)/g;
-      let m;
-      while ((m = re.exec(items)) !== null) {
-        const hit = colorMap.find(function (c) { return c[0] === m[1]; });
-        if (hit) colorNames.push(hit[1]);
-      }
-      const sizes = [];
-      const reS = /مقاس\s*(\d{2})/g;
-      while ((m = reS.exec(items)) !== null) sizes.push(m[1]);
-      const vars = {
-        prenom: fullName.split(/\s+/)[0] || '',
-        nom: fullName,
-        couleur: colorNames.join(' w ') || '',
-        pointure: sizes.join(' w ') || '',
-        ref: '#' + String(o.ref || ''),
-        total: String(o.total || '') + ' DH'
-      };
-      return tpl.replace(/\{(prenom|nom|couleur|pointure|ref|total)\}/g, function (_, k) { return vars[k]; });
-    }
-
     function resetGiveawayText() {
       const el = document.getElementById('cmsInputGiveawayText');
       if (el) el.value = window.DEFAULT_CMS_CONFIG.giveawayText;
@@ -2944,11 +2909,6 @@
     function resetClientOrderMsg() {
       const el = document.getElementById('cmsInputClientOrderMsg');
       if (el) el.value = window.DEFAULT_CMS_CONFIG.clientOrderMsg;
-    }
-
-    function resetClientConfirmMsg() {
-      const el = document.getElementById('cmsInputClientConfirmMsg');
-      if (el) el.value = window.DEFAULT_CMS_CONFIG.clientConfirmMsg;
     }
 
     async function openSmartCms() {
@@ -3051,7 +3011,6 @@
       if (gwCheck) gwCheck.checked = c.giveawayEnabled !== false;
       setVal('cmsInputGiveawayText', c.giveawayText || window.DEFAULT_CMS_CONFIG.giveawayText);
       setVal('cmsInputClientOrderMsg', c.clientOrderMsg || window.DEFAULT_CMS_CONFIG.clientOrderMsg);
-      setVal('cmsInputClientConfirmMsg', c.clientConfirmMsg || window.DEFAULT_CMS_CONFIG.clientConfirmMsg);
       setVal('cmsInputAnnouncement', c.announcement);
       setVal('cmsInputHeroTitle', c.heroTitle);
       setVal('cmsInputHeroSubtitle', c.heroSubtitle);
@@ -3510,7 +3469,6 @@
         giveawayEnabled: document.getElementById('cmsInputGiveawayEnabled') ? document.getElementById('cmsInputGiveawayEnabled').checked : true,
         giveawayText: val('cmsInputGiveawayText') || window.DEFAULT_CMS_CONFIG.giveawayText,
         clientOrderMsg: val('cmsInputClientOrderMsg') || window.DEFAULT_CMS_CONFIG.clientOrderMsg,
-        clientConfirmMsg: val('cmsInputClientConfirmMsg') || window.DEFAULT_CMS_CONFIG.clientConfirmMsg,
         announcement: val('cmsInputAnnouncement'),
         heroTitle: val('cmsInputHeroTitle'),
         heroSubtitle: val('cmsInputHeroSubtitle'),
