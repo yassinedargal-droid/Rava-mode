@@ -260,6 +260,7 @@
       "video2Title": "جودة الخامات والتشطيب",
       "video3Src": "https://cnovkkilcvobthwjjkvr.supabase.co/storage/v1/object/public/rava-media/1795285618609_sneaker_step_9x16_with_voiceover_1__1_.mp4",
       "video3Title": "خفة وثبات طوال اليوم",
+      "clientOrderMsg": "Salam Rava Mode,\nBghit nconfirmi la commande dyali *#{ref}* :\n{commande}\n• Smiya : {nom}\n• Tilifoun : {telephone}\n• Lmdina : {ville}\n• Total f l'livraison : *{total}*",
       "clientConfirmMsg": "Salam {prenom} 👋 m3ak Rava Mode !\nCommande dyalek (RAVA RUNNER 01 {couleur}, pointure {pointure}) tconfirmat.\nB monasabat ras l3am, dkhelti m3ana f l'giveaway dyalna : kayna ja2iza surprise ghadi yrbe7ha wa7ed mn clients dyalna !\nL9or3a ghadi tkoun nhar 31 décembre 🎁\nGhir tstalem l'colis dyalek, smiytek ghadi tdkhol f l9or3a."
 };
 
@@ -1704,6 +1705,14 @@
               <textarea id="cmsInputClientConfirmMsg" rows="7" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-emerald-400 bg-white text-xs font-semibold leading-relaxed"></textarea>
               <p class="text-[11px] text-obsidian/70 leading-relaxed" dir="ltr">Variables remplies automatiquement : <b>{prenom}</b> <b>{nom}</b> <b>{couleur}</b> <b>{pointure}</b> <b>{ref}</b> <b>{total}</b> — utilisée par le bouton « واتساب الزبون » de chaque commande.</p>
             </div>
+            <div class="p-3 rounded-2xl border border-sky-300 bg-sky-50/40 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="cmsInputClientOrderMsg" class="block text-xs font-extrabold text-sky-900">📩 رسالة الزبون بعد الطلب (يرسلها لك عبر واتساب)</label>
+                <button type="button" onclick="resetClientOrderMsg()" class="text-[11px] font-bold text-sky-800 underline cursor-pointer">↺ الرسالة الافتراضية</button>
+              </div>
+              <textarea id="cmsInputClientOrderMsg" rows="7" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-sky-400 bg-white text-xs font-semibold leading-relaxed"></textarea>
+              <p class="text-[11px] text-obsidian/70 leading-relaxed" dir="ltr">Variables : <b>{ref}</b> <b>{commande}</b> <b>{nom}</b> <b>{telephone}</b> <b>{ville}</b> <b>{total}</b> — message pré-rempli quand le client clique sur le bouton WhatsApp après sa commande.</p>
+            </div>
             <div>
               <label class="block text-[11px] font-bold text-obsidian/80 mb-1">الشريط الإعلاني العلوي</label>
               <input type="text" id="cmsInputAnnouncement" class="w-full px-3 py-2 rounded-xl border border-obsidian/20 text-xs font-semibold">
@@ -2725,14 +2734,13 @@
       `;
 
       const cleanWaNumber = (window.cmsConfig.whatsappNumber || '212600000000').replace(/\D/g, '');
-      const waText = encodeURIComponent(
-        `السلام عليكم ${window.cmsConfig.brandName || 'RAVA MODE'} 👋،\nأؤكد طلبي رقم *#${orderRef}* :\n` +
-        `${itemsSummary}\n` +
-        `• الاسم : ${name}\n` +
-        `• الهاتف : ${phone}\n` +
-        `• المدينة : ${fullLocation}\n` +
-        `• المجموع عند الاستلام : *${total} درهم*`
-      );
+      const latinColor = { blanc: 'Blanc/Rouge', noir: 'Noir/Gris' };
+      const commandeLatin = orderState.offer === 'solo'
+        ? `• 1x RAVA RUNNER 01 (${latinColor[orderState.pair1.color] || orderState.pair1.color}) — pointure ${orderState.pair1.size}`
+        : `• Paire 1 : ${latinColor[orderState.pair1.color] || orderState.pair1.color} (pointure ${orderState.pair1.size})\n• Paire 2 : ${latinColor[orderState.pair2.color] || orderState.pair2.color} (pointure ${orderState.pair2.size})`;
+      const orderVars = { ref: orderRef, commande: commandeLatin, nom: name, telephone: phone, ville: fullLocation, total: total + ' DH' };
+      const orderTpl = window.cmsConfig.clientOrderMsg || window.DEFAULT_CMS_CONFIG.clientOrderMsg;
+      const waText = encodeURIComponent(orderTpl.replace(/\{(ref|commande|nom|telephone|ville|total)\}/g, function (_, k) { return orderVars[k]; }));
       document.getElementById('whatsappConfirmLink').href = `https://wa.me/${cleanWaNumber}?text=${waText}`;
 
       if (!orderSaved) {
@@ -2907,6 +2915,11 @@
       return tpl.replace(/\{(prenom|nom|couleur|pointure|ref|total)\}/g, function (_, k) { return vars[k]; });
     }
 
+    function resetClientOrderMsg() {
+      const el = document.getElementById('cmsInputClientOrderMsg');
+      if (el) el.value = window.DEFAULT_CMS_CONFIG.clientOrderMsg;
+    }
+
     function resetClientConfirmMsg() {
       const el = document.getElementById('cmsInputClientConfirmMsg');
       if (el) el.value = window.DEFAULT_CMS_CONFIG.clientConfirmMsg;
@@ -3008,6 +3021,7 @@
       setVal('cmsInputHeaderTagline', c.headerTagline);
       setVal('cmsInputWhatsapp', c.whatsappNumber);
       setVal('cmsInputWhatsappFloatText', c.whatsappFloatText || 'تواصل معنا');
+      setVal('cmsInputClientOrderMsg', c.clientOrderMsg || window.DEFAULT_CMS_CONFIG.clientOrderMsg);
       setVal('cmsInputClientConfirmMsg', c.clientConfirmMsg || window.DEFAULT_CMS_CONFIG.clientConfirmMsg);
       setVal('cmsInputAnnouncement', c.announcement);
       setVal('cmsInputHeroTitle', c.heroTitle);
@@ -3464,6 +3478,7 @@
         whatsappFloatEnabled: waCheck ? waCheck.checked : false,
         whatsappNumber: val('cmsInputWhatsapp') || '212600000000',
         whatsappFloatText: val('cmsInputWhatsappFloatText') || 'تواصل معنا',
+        clientOrderMsg: val('cmsInputClientOrderMsg') || window.DEFAULT_CMS_CONFIG.clientOrderMsg,
         clientConfirmMsg: val('cmsInputClientConfirmMsg') || window.DEFAULT_CMS_CONFIG.clientConfirmMsg,
         announcement: val('cmsInputAnnouncement'),
         heroTitle: val('cmsInputHeroTitle'),
